@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "description": "Only needed to restyle the dashboard; app.css is committed ready to use.",
+  "scripts": {
+    "build": "tailwindcss -i tailwind.css -o app.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

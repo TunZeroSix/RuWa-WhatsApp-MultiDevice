@@ -1,0 +1,5 @@
+/target/
+/storages/
+/statics/
+.env
+ruwa/ui/node_modules/

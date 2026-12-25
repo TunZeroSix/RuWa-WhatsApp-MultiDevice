@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>RuWa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23a8431c'/%3E%3Cpath d='M4 5h8M4 8h8M4 11h5' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body class="min-h-dvh md:grid md:grid-cols-[14.5rem_minmax(0,1fr)]">
+<a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:bg-panel focus:px-4 focus:py-2" href="#main">Skip to content</a>
+<aside class="flex flex-col gap-3 border-line bg-panel px-4 pt-3 pb-2 max-md:border-b md:sticky md:top-0 md:h-dvh md:gap-5 md:overflow-auto md:border-r md:py-5">
+  <div class="text-xl font-bold md:px-2.5">RuWa <small id="version" class="text-xs font-normal text-soft"></small></div>
+  <div class="tinted pl-3" id="acting">
+    <label class="mb-0.5 block text-sm text-soft" for="account">Acting as</label>
+    <select id="account"></select>
+  </div>
+  <nav id="nav" class="-mx-4 flex gap-0.5 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:px-0" aria-label="Sections"></nav>
+  <p class="mt-auto px-2.5 text-xs text-soft max-md:hidden" id="live" role="status"></p>
+</aside>
+<main id="main" class="w-full max-w-310 px-4 pt-5 pb-12 outline-none md:px-9 md:pt-7" tabindex="-1"></main>
+<div id="toast" class="inset-auto right-4 bottom-4 m-0 max-w-[min(26rem,calc(100vw-2rem))] rounded-lg border-0 bg-ink px-4 py-3 text-ground wrap-anywhere data-[bad=true]:bg-bad data-[bad=true]:text-on-bad" popover="manual" role="status" aria-live="polite"></div>
+<noscript>This dashboard needs JavaScript.</noscript>
+</body>
+</html>

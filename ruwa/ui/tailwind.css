@@ -1,0 +1,51 @@
+/* Tailwind source. After changing it, index.html or app.js, run `npm run build` here to renew app.css. */
+@import "tailwindcss" source(none);
+@source "./index.html";
+@source "./app.js";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --color-ground: light-dark(#eef0f2, #14171a);
+  --color-panel: light-dark(#ffffff, #1d2125);
+  --color-line: light-dark(#d5dade, #343a40);
+  --color-ink: light-dark(#1b2126, #e8ebed);
+  --color-soft: light-dark(#56616b, #a3adb6);
+  --color-rust: light-dark(#a8431c, #ec8a5f);
+  --color-on-rust: light-dark(#ffffff, #1d1009);
+  --color-good: light-dark(#1d7040, #6fca92);
+  --color-warn: light-dark(#8a5a00, #e6b450);
+  --color-bad: light-dark(#b3261e, #ff8f85);
+  --color-on-bad: light-dark(#ffffff, #2b0603);
+  --color-mine: light-dark(#f8e6dd, #43291d);
+}
+
+@layer base {
+  :root { color-scheme: light dark; }
+  body { @apply bg-ground text-ink text-[15px]/normal; }
+  h1 { @apply text-2xl font-bold tracking-tight text-balance; }
+  h2 { @apply text-lg/tight font-bold text-balance; }
+  h3 { @apply font-bold; }
+  a { @apply text-rust underline; }
+  hr { @apply border-line; }
+  pre { @apply max-h-96 overflow-auto rounded-md border border-line bg-ground p-3 text-[.86em] whitespace-pre-wrap wrap-anywhere; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-rust; }
+  button { @apply min-h-9 cursor-pointer rounded-md border border-line bg-panel px-3.5 py-1 hover:border-soft disabled:cursor-progress disabled:opacity-55 motion-safe:transition-colors; }
+  input:not([type="checkbox"]), select, textarea { @apply min-h-9 w-full rounded-md border border-line bg-panel px-2.5 py-1.5; }
+  textarea { @apply min-h-20 resize-y; }
+  input[type="checkbox"] { @apply mt-1 size-[1.1rem] flex-none accent-rust; }
+  th { @apply border-b border-line px-3 py-2 text-left text-sm font-semibold text-soft; }
+  td { @apply border-b border-line px-3 py-2 align-top wrap-break-word max-md:min-w-28; }
+  dialog { @apply m-auto max-h-[calc(100dvh-2rem)] w-[min(35rem,calc(100vw-1.5rem))] overflow-auto rounded-xl border border-line bg-panel p-5 text-ink backdrop:bg-black/50; }
+}
+
+/* Pieces that app.js builds in many places. */
+@utility row { @apply flex flex-wrap items-center gap-2; }
+@utility stack { @apply grid grid-cols-[minmax(0,1fr)] gap-4; }
+@utility columns-form { @apply grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-4; }
+@utility panel { @apply rounded-lg border border-line bg-panel p-5; }
+@utility btn-main { @apply border-rust bg-rust font-semibold text-on-rust hover:brightness-110; }
+@utility btn-plain { @apply border-transparent bg-transparent; }
+@utility code-id { @apply font-mono text-[.86em] text-soft; }
+/* The colour of an account, so it is hard to write from the wrong one. */
+@utility tinted { border-left: 5px solid var(--tint, var(--color-line)); }
